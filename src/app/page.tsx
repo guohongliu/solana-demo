@@ -1,8 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { Key, Code, Rocket, ChevronRight, Github, Coins } from 'lucide-react';
-import { WalletMultiButton, WalletDisconnectButton } from '@solana/wallet-adapter-react-ui';
+
+const WalletMultiButton = dynamic(
+  () => import('@solana/wallet-adapter-react-ui').then((mod) => mod.WalletMultiButton),
+  { ssr: false }
+);
 
 const demos = [
   {
@@ -24,6 +29,15 @@ const demos = [
     tag: "进阶"
   },
   {
+    title: "Create Token Mint",
+    description: "在 Solana Devnet 上发布您自己的全新 SPL Token，学习 Mint 账户的初始化过程。",
+    href: "/create-mint",
+    icon: <Rocket className="text-pink-400" size={20} />,
+    color: "from-pink-500/10 to-transparent",
+    borderColor: "group-hover:border-pink-500/50",
+    tag: "进阶"
+  },
+  {
     title: "NFT Minter (Coming Soon)",
     description: "学习如何使用 Metaplex 协议在 Solana 上铸造自己的 NFT 集合。",
     href: "#",
@@ -34,14 +48,40 @@ const demos = [
     disabled: true
   },
   {
-    title: "Anchor Counter (Coming Soon)",
-    description: "演示如何调用自定义的 Anchor 智能合约，实现链上计数器逻辑。",
-    href: "#",
+    title: "Memo Contract (Anchor)",
+    description: "实现一个备忘录智能合约，支持内容的存储、修改、删除，并带有所有者权限控制。",
+    href: "/memo-demo",
     icon: <Code className="text-green-400" size={20} />,
     color: "from-green-500/10 to-transparent",
     borderColor: "group-hover:border-green-500/50",
-    tag: "合约",
-    disabled: true
+    tag: "合约"
+  },
+  {
+    title: "Bank Demo (PDA)",
+    description: "演示去中心化银行功能：存款、提款与 PDA 资金托管。",
+    href: "/bank-demo",
+    icon: <Code className="text-indigo-400" size={20} />,
+    color: "from-indigo-500/10 to-transparent",
+    borderColor: "group-hover:border-indigo-500/50",
+    tag: "合约"
+  },
+  {
+    title: "Token Manager (Metadata)",
+    description: "铸造新的 SPL Token 并注册元数据（名称、图标、官网），支持通过 Mint 地址查询。",
+    href: "/token-manager-demo",
+    icon: <Coins className="text-yellow-400" size={20} />,
+    color: "from-yellow-500/10 to-transparent",
+    borderColor: "group-hover:border-yellow-500/50",
+    tag: "合约"
+  },
+  {
+    title: "Address Lookup Table (ALTs)",
+    description: "学习如何使用地址查找表 (ALTs) 压缩交易，并发送 Versioned Transactions (V0)。",
+    href: "/alts-demo",
+    icon: <Rocket className="text-cyan-400" size={20} />,
+    color: "from-cyan-500/10 to-transparent",
+    borderColor: "group-hover:border-cyan-500/50",
+    tag: "进阶"
   }
 ];
 
@@ -59,7 +99,6 @@ export default function HomePage() {
           </div>
           <div className="flex items-center gap-3 scale-90 sm:scale-100">
             <WalletMultiButton />
-            <WalletDisconnectButton />
           </div>
         </div>
       </nav>

@@ -39,3 +39,26 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# solana / anchor
+/target/
+/.anchor/
+/test-ledger/
+**/*.so
+**/*.json
+!package.json
+!tsconfig.json
+!composer.json
+!package-lock.json
+!yarn.lock
+!program-ids.json
+
+# rust
+debug/
+release/
+**/*.rs.bk
+
+# python (if any)
+__pycache__/
+*.py[cod]
+*$py.class
