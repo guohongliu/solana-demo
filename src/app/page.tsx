@@ -73,15 +73,6 @@ const demos = [
     color: "from-yellow-500/10 to-transparent",
     borderColor: "group-hover:border-yellow-500/50",
     tag: "合约"
-  },
-  {
-    title: "Address Lookup Table (ALTs)",
-    description: "学习如何使用地址查找表 (ALTs) 压缩交易，并发送 Versioned Transactions (V0)。",
-    href: "/alts-demo",
-    icon: <Rocket className="text-cyan-400" size={20} />,
-    color: "from-cyan-500/10 to-transparent",
-    borderColor: "group-hover:border-cyan-500/50",
-    tag: "进阶"
   }
 ];
 

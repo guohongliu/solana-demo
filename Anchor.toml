@@ -6,6 +6,8 @@ skip-lint = false
 
 [programs.localnet]
 memo = "CUzERERo5V7hj8Wu7BW9oUyYG1hCUUdn7qvrmjeJS148"
+token_swap = "4HBrqb6rK3oki2weBEk6e6D3xgS1UxCbiq8PjmdnTj9N"
+bloom_filter = "CVxSeAa5tRwkCbjr4KDQs5BVxV6CiweJ2a2fQYiZUnHL"
 bank = "3Sm4LchExVWyWXSqW66Ncbryq5qDKgrgPvqxhhsiajNQ"
 token_manager = "4KTizS5xJhQFoXQZvJispLWs6Liv8kGuvwQ81q1UhU26"
 

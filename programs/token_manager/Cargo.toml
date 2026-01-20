@@ -1,7 +1,7 @@
 [package]
 name = "token_manager"
 version = "0.1.0"
-description = "Token Manager Program"
+description = "Created by Anchor"
 edition = "2021"
 
 [lib]
@@ -14,9 +14,8 @@ no-idl = []
 no-log-ix-name = []
 cpi = ["no-entrypoint"]
 default = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
 
 [dependencies]
-anchor-lang = "0.30.1"
-anchor-spl = "0.30.1"
-constant_time_eq = "=0.3.0"
-blake3 = "=1.5.1"
+anchor-lang = "0.32.1"
+anchor-spl = "0.32.1"
