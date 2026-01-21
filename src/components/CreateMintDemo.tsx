@@ -2,21 +2,18 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
-import { 
-  Keypair, 
-  SystemProgram, 
+import {
+  Keypair,
+  SystemProgram,
   Transaction,
   LAMPORTS_PER_SOL,
   PublicKey
 } from '@solana/web3.js';
-import { 
-  MINT_SIZE, 
-  TOKEN_PROGRAM_ID, 
-  createInitializeMintInstruction,
-  getAssociatedTokenAddress,
-  createAssociatedTokenAccountInstruction,
-  createMintToInstruction,
-  getMint
+import {
+  MintLayout,
+  TOKEN_PROGRAM_ID,
+  Token,
+  ASSOCIATED_TOKEN_PROGRAM_ID
 } from '@solana/spl-token';
 import { Plus, Loader2, CheckCircle2, AlertCircle, ExternalLink, Info, List, RefreshCw, Copy, Check } from 'lucide-react';
 
@@ -29,7 +26,7 @@ interface OwnedMint {
 export default function CreateMintDemo() {
   const { connection } = useConnection();
   const { publicKey, sendTransaction } = useWallet();
-  
+
   const [loading, setLoading] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [step, setStep] = useState<string>('');
@@ -42,7 +39,7 @@ export default function CreateMintDemo() {
   // 扫描钱包下的所有 Mint
   const fetchOwnedMints = useCallback(async () => {
     if (!publicKey) return;
-    
+
     setScanning(true);
     try {
       const tokenAccounts = await connection.getParsedTokenAccountsByOwner(publicKey, {
@@ -92,7 +89,7 @@ export default function CreateMintDemo() {
       // 1. 检查余额
       setStep('正在检查 SOL 余额...');
       const balance = await connection.getBalance(publicKey);
-      const minRent = await connection.getMinimumBalanceForRentExemption(MINT_SIZE);
+      const minRent = await connection.getMinimumBalanceForRentExemption(MintLayout.span);
       if (balance < minRent + 0.01 * LAMPORTS_PER_SOL) {
         throw new Error(`余额不足。创建 Mint 需要约 ${(minRent / LAMPORTS_PER_SOL).toFixed(4)} SOL 租金。请先在 Devnet 获取 Airdrop。`);
       }
@@ -100,7 +97,7 @@ export default function CreateMintDemo() {
       // 2. 生成 Mint Keypair
       setStep('正在生成 Mint 账户...');
       const mintKeypair = Keypair.generate();
-      const lamports = await connection.getMinimumBalanceForRentExemption(MINT_SIZE);
+      const lamports = await connection.getMinimumBalanceForRentExemption(MintLayout.span);
 
       // 3. 构建交易
       setStep('正在构建创建交易...');
@@ -109,12 +106,13 @@ export default function CreateMintDemo() {
         SystemProgram.createAccount({
           fromPubkey: publicKey,
           newAccountPubkey: mintKeypair.publicKey,
-          space: MINT_SIZE,
+          space: MintLayout.span,
           lamports,
           programId: TOKEN_PROGRAM_ID,
         }),
         // 初始化 Mint 指令
-        createInitializeMintInstruction(
+        Token.createInitMintInstruction(
+          TOKEN_PROGRAM_ID,
           mintKeypair.publicKey,
           9, // 精度设置为 9
           publicKey, // Mint Authority
@@ -127,7 +125,7 @@ export default function CreateMintDemo() {
       const signature = await sendTransaction(transaction, connection, {
         signers: [mintKeypair] // 这里需要传入 mintKeypair 作为额外的签名者
       });
-      
+
       setStep('正在等待区块链确认...');
       const latestBlockhash = await connection.getLatestBlockhash();
       await connection.confirmTransaction({
@@ -170,7 +168,7 @@ export default function CreateMintDemo() {
           <div className="mx-auto w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-4">
             <Plus size={32} className="text-purple-500" />
           </div>
-          
+
           <div className="space-y-2">
             <h3 className="text-2xl font-bold">创建全新代币</h3>
             <p className="text-gray-500 text-sm">点击下方按钮在 Devnet 上发布您的专属 SPL Token</p>
@@ -225,7 +223,7 @@ export default function CreateMintDemo() {
           <div className="grid grid-cols-1 gap-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
             {ownedMints.length > 0 ? (
               ownedMints.map((mint) => (
-                <div 
+                <div
                   key={mint.address}
                   className="group bg-black/40 border border-white/5 hover:border-blue-500/30 rounded-2xl p-4 transition-all"
                 >
@@ -233,7 +231,7 @@ export default function CreateMintDemo() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-[10px] font-bold text-blue-400/70 uppercase tracking-wider">Mint 地址</span>
-                        <button 
+                        <button
                           onClick={() => handleCopy(mint.address)}
                           className="text-gray-600 hover:text-white transition-colors"
                         >
@@ -277,7 +275,7 @@ export default function CreateMintDemo() {
             <CheckCircle2 size={24} />
             <h4 className="text-lg font-bold">Token Mint 创建成功！</h4>
           </div>
-          
+
           <div className="space-y-4">
             <div>
               <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Mint 地址 (合约地址)</p>

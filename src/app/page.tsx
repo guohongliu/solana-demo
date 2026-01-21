@@ -17,7 +17,8 @@ const demos = [
     icon: <Key className="text-purple-400" size={20} />,
     color: "from-purple-500/10 to-transparent",
     borderColor: "group-hover:border-purple-500/50",
-    tag: "基础"
+    tag: "基础",
+    disabled: false
   },
   {
     title: "SPL Token Demo",
@@ -26,7 +27,8 @@ const demos = [
     icon: <Coins className="text-blue-400" size={20} />,
     color: "from-blue-500/10 to-transparent",
     borderColor: "group-hover:border-blue-500/50",
-    tag: "进阶"
+    tag: "进阶",
+    disabled: false
   },
   {
     title: "Create Token Mint",
@@ -35,17 +37,18 @@ const demos = [
     icon: <Rocket className="text-pink-400" size={20} />,
     color: "from-pink-500/10 to-transparent",
     borderColor: "group-hover:border-pink-500/50",
-    tag: "进阶"
+    tag: "进阶",
+    disabled: false
   },
   {
-    title: "NFT Minter (Coming Soon)",
+    title: "NFT Minter",
     description: "学习如何使用 Metaplex 协议在 Solana 上铸造自己的 NFT 集合。",
-    href: "#",
+    href: "/nft-demo",
     icon: <Rocket className="text-blue-400" size={20} />,
     color: "from-blue-500/10 to-transparent",
     borderColor: "group-hover:border-blue-500/50",
     tag: "进阶",
-    disabled: true
+    disabled: false
   },
   {
     title: "Memo Contract (Anchor)",
@@ -54,7 +57,8 @@ const demos = [
     icon: <Code className="text-green-400" size={20} />,
     color: "from-green-500/10 to-transparent",
     borderColor: "group-hover:border-green-500/50",
-    tag: "合约"
+    tag: "合约",
+    disabled: false
   },
   {
     title: "Bank Demo (PDA)",
@@ -63,7 +67,8 @@ const demos = [
     icon: <Code className="text-indigo-400" size={20} />,
     color: "from-indigo-500/10 to-transparent",
     borderColor: "group-hover:border-indigo-500/50",
-    tag: "合约"
+    tag: "合约",
+    disabled: false
   },
   {
     title: "Token Manager (Metadata)",
@@ -72,7 +77,8 @@ const demos = [
     icon: <Coins className="text-yellow-400" size={20} />,
     color: "from-yellow-500/10 to-transparent",
     borderColor: "group-hover:border-yellow-500/50",
-    tag: "合约"
+    tag: "合约",
+    disabled: false
   }
 ];
 
@@ -120,7 +126,7 @@ export default function HomePage() {
               className={`group block relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-md transition-all ${demo.disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-white/[0.05] hover:border-white/10'}`}
             >
               <div className={`absolute inset-0 bg-gradient-to-r ${demo.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
-              
+
               <div className="relative p-6 flex items-center gap-6">
                 {/* Icon */}
                 <div className="p-3 bg-gray-900/50 rounded-xl border border-white/5 group-hover:scale-110 transition-transform">
